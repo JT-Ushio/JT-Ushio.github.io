@@ -1,0 +1,142 @@
+
+:root { --background: #f4f0e8; --foreground: #1d2524; --paper: #fffdf8; --ink-muted: #5d6663; --rule: #d8d0c2; --fudan: #7a1734; --radius: 0.4rem; }
+* { box-sizing: border-box; }
+html { background: var(--background); }
+body { margin: 0; background: linear-gradient(90deg, transparent 0 95%, rgb(122 23 52 / 3%) 95% 96%, transparent 96%) 0 0 / 34px 34px, var(--background); color: var(--foreground); font-family: "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; }
+a { color: inherit; text-decoration: none; }
+.site-shell { width: min(1180px, calc(100% - 40px)); margin: 0 auto; min-height: 100vh; padding: 28px 0 36px; }
+.masthead { display: flex; align-items: center; gap: 14px; border-bottom: 1px solid var(--rule); padding-bottom: 18px; }
+.brand-mark { display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid var(--fudan); background: var(--fudan); color: white; font: 700 25px/1 Georgia, serif; }
+.brand-kicker, .brand-title { margin: 0; }
+.brand-kicker { color: var(--ink-muted); font-size: 12px; letter-spacing: 0.06em; }
+.brand-title { margin-top: 3px; font-size: 17px; font-weight: 720; }
+.landing-intro { max-width: 880px; padding: clamp(54px, 9vw, 108px) 0 42px; }
+.section-kicker { margin: 0 0 13px; color: var(--fudan); font: 700 12px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.14em; text-transform: uppercase; }
+.landing-intro h1 { margin: 0; max-width: 760px; font-family: "Noto Serif SC", "Songti SC", SimSun, serif; font-size: clamp(42px, 6.8vw, 78px); line-height: 1.08; letter-spacing: -0.045em; }
+.landing-intro > p:last-child { max-width: 690px; margin: 24px 0 0; color: var(--ink-muted); font-size: 17px; line-height: 1.8; }
+.program-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.program-card { --program-color: var(--fudan); display: flex; min-height: 370px; flex-direction: column; border: 1px solid color-mix(in srgb, var(--program-color) 38%, var(--rule)); border-top: 7px solid var(--program-color); background: rgb(255 253 248 / 88%); padding: 24px; box-shadow: 0 12px 28px rgb(64 50 35 / 5%); transition: transform 180ms ease, box-shadow 180ms ease; }
+.program-card:hover, .program-card:focus-visible { transform: translateY(-4px); box-shadow: 0 18px 38px rgb(64 50 35 / 12%); outline: none; }
+.program-card-topline { display: flex; justify-content: space-between; gap: 12px; color: var(--ink-muted); font: 650 11px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.06em; text-transform: uppercase; }
+.program-card h2 { min-height: 66px; margin: 28px 0 16px; font-family: "Noto Serif SC", "Songti SC", SimSun, serif; font-size: 25px; line-height: 1.3; }
+.credit-total { display: flex; align-items: baseline; gap: 8px; color: var(--program-color); }
+.credit-total strong { font: 700 54px/1 Georgia, serif; }
+.credit-total span { font-size: 13px; font-weight: 700; }
+.mini-composition { display: flex; height: 76px; align-items: end; gap: 3px; margin-top: 24px; }
+.mini-composition span { display: flex; min-width: 29px; height: 100%; flex-basis: 0; flex-direction: column; justify-content: end; background: color-mix(in srgb, var(--program-color) 16%, white); padding: 8px 6px; color: var(--program-color); overflow: hidden; }
+.mini-composition b { font: 700 17px/1 Georgia, serif; }
+.mini-composition small { margin-top: 4px; font-size: 10px; white-space: nowrap; }
+.enter-link { margin-top: auto; padding-top: 22px; color: var(--program-color); font-size: 13px; font-weight: 760; }
+.landing-footer { margin-top: 32px; border-top: 1px solid var(--rule); padding-top: 16px; color: var(--ink-muted); font-size: 12px; }
+@media (max-width: 900px) { .program-grid { grid-template-columns: 1fr; } .program-card { min-height: 330px; } }
+@media (max-width: 560px) { .site-shell { width: min(100% - 24px, 1180px); padding-top: 16px; } .brand-kicker { max-width: 260px; } .landing-intro { padding-top: 48px; } .landing-intro h1 { font-size: 44px; } .program-card { padding: 20px; } }
+
+/* Program atlas */
+.atlas-shell { width: min(1360px, calc(100% - 48px)); margin: 0 auto; min-height: 100vh; padding: 22px 0 36px; }
+.atlas-nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; border-bottom: 1px solid var(--rule); padding-bottom: 16px; }
+.atlas-home { color: var(--fudan); font-size: 13px; font-weight: 760; white-space: nowrap; }
+.atlas-nav nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 7px; }
+.atlas-nav nav a { border: 1px solid var(--rule); background: rgb(255 253 248 / 68%); padding: 8px 11px; color: var(--ink-muted); font-size: 12px; transition: border-color 150ms ease, background 150ms ease, color 150ms ease; }
+.atlas-nav nav a:hover, .atlas-nav nav a:focus-visible, .atlas-nav nav a.is-current { border-color: var(--fudan); background: var(--fudan); color: white; outline: none; }
+.program-hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(32px, 8vw, 110px); align-items: end; padding: clamp(48px, 7vw, 88px) 0 46px; }
+.program-hero h1 { max-width: 850px; margin: 0; font-family: "Noto Serif SC", "Songti SC", SimSun, serif; font-size: clamp(38px, 5vw, 65px); line-height: 1.12; letter-spacing: -0.04em; }
+.program-lead { max-width: 760px; margin: 22px 0 0; color: var(--ink-muted); font-size: 15px; line-height: 1.85; }
+.program-facts { display: grid; min-width: 248px; grid-template-columns: repeat(3, auto); gap: 20px; margin: 0; border-left: 1px solid var(--rule); padding-left: 24px; }
+.program-facts div { min-width: 58px; }
+.program-facts dt { color: var(--ink-muted); font-size: 11px; letter-spacing: .08em; }
+.program-facts dd { margin: 7px 0 0; color: var(--fudan); font-family: Georgia, "Songti SC", serif; font-size: 19px; font-weight: 700; line-height: 1.25; }
+.composition-section { border-top: 1px solid var(--foreground); padding: 24px 0 0; }
+.section-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; }
+.section-heading > div { display: flex; align-items: baseline; gap: 16px; }
+.section-heading h2, .detail-header h2 { margin: 0; font-family: "Noto Serif SC", "Songti SC", SimSun, serif; font-size: 27px; }
+.section-heading > p { margin: 0; color: var(--ink-muted); font-size: 12px; }
+.section-index { margin: 0; color: var(--fudan); font: 700 11px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .1em; text-transform: uppercase; }
+.module-towers { display: flex; min-height: 352px; align-items: end; gap: clamp(8px, 1.2vw, 16px); overflow-x: auto; padding: 28px 2px 0; scrollbar-color: var(--rule) transparent; }
+.module-button { --module-color: var(--fudan); display: flex; min-width: 126px; min-height: 320px; flex: 1 0 126px; flex-direction: column; justify-content: end; border: 0; background: transparent; padding: 0; color: var(--foreground); cursor: pointer; text-align: left; }
+.tower-credit { display: flex; align-items: baseline; gap: 5px; padding: 0 8px 8px; color: var(--module-color); font: 700 28px/1 Georgia, serif; }
+.tower-credit small { font-family: inherit; font-size: 10px; letter-spacing: .08em; }
+.tower-body { display: flex; height: var(--tower-height); min-height: 86px; flex-direction: column; justify-content: end; border-top: 5px solid var(--module-color); background: color-mix(in srgb, var(--module-color) 15%, var(--paper)); padding: 13px; transition: background 170ms ease, transform 170ms ease, box-shadow 170ms ease; }
+.tower-body b { font-family: "Noto Serif SC", "Songti SC", SimSun, serif; font-size: 18px; line-height: 1.25; }
+.tower-body small { margin-top: 7px; color: color-mix(in srgb, var(--module-color) 76%, var(--foreground)); font-size: 11px; line-height: 1.45; }
+.module-button:hover .tower-body, .module-button:focus-visible .tower-body { background: color-mix(in srgb, var(--module-color) 23%, var(--paper)); transform: translateY(-4px); outline: none; }
+.module-button:focus-visible { outline: 2px solid var(--module-color); outline-offset: 4px; }
+.module-button.is-open .tower-body { background: var(--module-color); color: white; box-shadow: 0 12px 28px color-mix(in srgb, var(--module-color) 22%, transparent); }
+.module-button.is-open .tower-body small { color: rgb(255 255 255 / 78%); }
+.course-detail { min-height: 320px; margin-top: 34px; border: 1px solid var(--rule); background: rgb(255 253 248 / 88%); box-shadow: 0 18px 42px rgb(64 50 35 / 6%); }
+.detail-header { --module-color: var(--fudan); display: flex; align-items: start; justify-content: space-between; gap: 28px; border-top: 7px solid var(--module-color); border-bottom: 1px solid var(--rule); padding: 26px 28px 23px; }
+.detail-header h2 { margin-top: 8px; }
+.detail-header h2 span { margin-left: 12px; color: var(--module-color); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+.detail-header p:not(.section-index) { max-width: 780px; margin: 11px 0 0; color: var(--ink-muted); font-size: 13px; line-height: 1.7; }
+.detail-header .module-note { color: var(--module-color); }
+.requirement-legend { display: grid; min-width: 180px; gap: 8px; color: var(--ink-muted); font-size: 11px; }
+.requirement-legend span { display: flex; align-items: center; gap: 8px; }
+.requirement-legend i { width: 22px; height: 11px; border-radius: 1px; background: var(--module-color); }
+.requirement-legend .legend-elective { border: 1px solid color-mix(in srgb, var(--module-color) 45%, white); background: color-mix(in srgb, var(--module-color) 18%, white); }
+.requirement-legend .credit-scale { margin-top: 4px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.course-controls { border-bottom: 1px solid var(--rule); padding: 18px 28px; }
+.group-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.group-tabs button, .requirement-filter button { border: 1px solid var(--rule); background: transparent; padding: 7px 10px; color: var(--ink-muted); cursor: pointer; font: inherit; font-size: 11px; }
+.group-tabs button:hover, .group-tabs button:focus-visible, .group-tabs button.is-active, .requirement-filter button:hover, .requirement-filter button:focus-visible, .requirement-filter button.is-active { border-color: var(--fudan); background: var(--fudan); color: white; outline: none; }
+.filter-row { display: flex; align-items: center; gap: 10px; margin-top: 13px; }
+.course-search { flex: 1; }
+.course-search input { width: 100%; border: 1px solid var(--rule); background: white; padding: 9px 11px; color: var(--foreground); font: inherit; font-size: 12px; outline: none; }
+.course-search input:focus { border-color: var(--fudan); box-shadow: 0 0 0 2px rgb(122 23 52 / 12%); }
+.requirement-filter { display: flex; gap: 5px; }
+.result-count { min-width: 42px; color: var(--ink-muted); font: 700 11px/1 ui-monospace, SFMono-Regular, Menlo, monospace; text-align: right; }
+.semester-scroll { overflow-x: auto; padding: 24px 28px 30px; outline: none; scrollbar-color: var(--rule) transparent; }
+.semester-scroll:focus-visible { box-shadow: inset 0 0 0 2px rgb(122 23 52 / 30%); }
+.semester-grid { display: grid; min-width: max-content; grid-auto-columns: 222px; grid-auto-flow: column; gap: 12px; align-items: start; }
+.semester-column { width: 222px; border-left: 1px solid var(--rule); padding-left: 12px; }
+.semester-column > header { position: sticky; top: 0; z-index: 1; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; border-top: 3px solid var(--module-color); background: var(--paper); padding: 10px 5px 9px; }
+.semester-column > header span { font-family: "Noto Serif SC", "Songti SC", SimSun, serif; font-size: 14px; font-weight: 700; }
+.semester-column > header small { color: var(--ink-muted); font-size: 9px; }
+.semester-courses { display: flex; flex-direction: column; gap: 7px; padding-top: 8px; }
+.course-bar { display: flex; min-height: 48px; flex-direction: column; border-radius: 2px; padding: 10px; overflow: hidden; }
+.course-bar.is-required { border: 1px solid color-mix(in srgb, var(--module-color) 72%, #111); background: color-mix(in srgb, var(--module-color) 86%, #162220); color: white; }
+.course-bar.is-elective { border: 1px solid color-mix(in srgb, var(--module-color) 48%, white); background: color-mix(in srgb, var(--module-color) 17%, white); color: color-mix(in srgb, var(--module-color) 68%, #121918); }
+.course-bar-top { display: flex; justify-content: space-between; gap: 8px; }
+.course-bar-top b { font-size: 12px; line-height: 1.4; }
+.course-bar-top strong { font: 700 16px/1 Georgia, serif; }
+.course-meta { display: flex; flex-wrap: wrap; gap: 4px 8px; margin-top: 7px; font: 9px/1.35 ui-monospace, SFMono-Regular, Menlo, monospace; opacity: .78; }
+.course-bar > small { margin-top: auto; padding-top: 6px; font-size: 9px; line-height: 1.25; opacity: .72; }
+.course-bar em { margin-top: 4px; font-size: 9px; font-style: normal; line-height: 1.25; opacity: .75; }
+.empty-courses, .detail-placeholder { padding: 64px 28px; text-align: center; }
+.empty-courses strong { font-family: "Noto Serif SC", "Songti SC", SimSun, serif; font-size: 20px; }
+.empty-courses p, .detail-placeholder p { margin: 11px 0 0; color: var(--ink-muted); font-size: 13px; }
+.atlas-footer { display: flex; justify-content: space-between; gap: 20px; margin-top: 22px; border-top: 1px solid var(--rule); padding-top: 14px; color: var(--ink-muted); font-size: 11px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+@media (max-width: 900px) {
+  .atlas-shell { width: min(100% - 28px, 1360px); }
+  .atlas-nav { align-items: start; flex-direction: column; }
+  .atlas-nav nav { justify-content: flex-start; }
+  .program-hero { grid-template-columns: 1fr; gap: 28px; }
+  .program-facts { border-left: 0; border-top: 1px solid var(--rule); padding: 18px 0 0; }
+  .detail-header { flex-direction: column; }
+  .requirement-legend { grid-template-columns: repeat(3, auto); }
+}
+
+@media (max-width: 560px) {
+  .atlas-shell { width: min(100% - 20px, 1360px); padding-top: 12px; }
+  .atlas-nav nav { width: 100%; }
+  .atlas-nav nav a { flex: 1; padding: 7px; text-align: center; }
+  .program-hero { padding: 42px 0 34px; }
+  .program-hero h1 { font-size: 38px; }
+  .program-facts { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .program-facts dd { font-size: 16px; }
+  .section-heading { align-items: start; flex-direction: column; gap: 8px; }
+  .module-towers { min-height: 330px; }
+  .module-button { min-width: 112px; flex-basis: 112px; }
+  .detail-header, .course-controls { padding-right: 18px; padding-left: 18px; }
+  .detail-header h2 span { display: block; margin: 7px 0 0; }
+  .requirement-legend { min-width: 0; grid-template-columns: 1fr; }
+  .filter-row { align-items: stretch; flex-wrap: wrap; }
+  .course-search { flex-basis: 100%; }
+  .result-count { align-self: center; }
+  .semester-scroll { padding-right: 18px; padding-left: 18px; }
+  .atlas-footer { flex-direction: column; }
+}
+
+.loading-state { width: min(100% - 32px, 720px); margin: 20vh auto; border: 1px solid var(--rule); background: var(--paper); padding: 40px; text-align: center; }
+.loading-state p { color: var(--ink-muted); }
+
