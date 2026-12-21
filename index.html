@@ -79,11 +79,11 @@
     </section>
 
     <section id="news" aria-labelledby="news-title">
-      <div class="news-heading">
+      <div class="list-heading">
         <h2 id="news-title">News</h2>
-        <button id="show-news" type="button" aria-expanded="false" aria-controls="updates" hidden>Show all</button>
+        <button id="show-news" class="list-toggle" type="button" aria-expanded="false" aria-controls="updates" data-visible="3" hidden>Show all</button>
       </div>
-      <ul id="updates" aria-labelledby="news-title" tabindex="0">
+      <ul id="updates" class="scroll-list" aria-labelledby="news-title">
         <li>
           <div class="date"><time datetime="2026-11">Nov 2026</time> <span aria-hidden="true">📜</span></div>
           <p><span aria-hidden="true">🎉</span> <strong class="student">Zile Wang</strong> and <strong class="student">Zhide Xie</strong>, both computer science sophomores, had their paper <a href="https://arxiv.org/abs/2610.17202">MLAfication</a> accepted at <strong>AAAI 2027</strong>!</p>
@@ -120,17 +120,40 @@
     </section>
 
     <section id="publications" aria-labelledby="pub-title">
-      <h2 id="pub-title">Selected Publications</h2>
+      <div class="list-heading">
+        <h2 id="pub-title">Selected Publications</h2>
+        <button id="show-papers" class="list-toggle" type="button" aria-expanded="false" aria-controls="papers" data-visible="5" hidden>Show all</button>
+      </div>
       <p class="key"><strong><a href="https://scholar.google.com/citations?user=tZlj-O8AAAAJ">All Papers</a></strong>, &nbsp;<code>*</code> indicates equal contribution, &nbsp;<code>#</code> indicates corresponding author</p>
 
-      <article class="paper" id="paper-1" aria-labelledby="paper-1-title">
-        <a class="venue" href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/1cb070f2eba3583a750c0c44ec988da2-Abstract-Conference.html" aria-label="NeurIPS 2025 Spotlight proceedings"><span>NeurIPS25</span> <span>Spotlight</span></a>
-        <div>
-          <h3 id="paper-1-title"><a href="https://arxiv.org/abs/2505.18966">Protein Design with Dynamic Protein Vocabulary</a></h3>
-          <p><em>Nuowei Liu<sup>*</sup>, Jiahao Kuang<sup>*</sup>, Yanting Liu, <strong>Tao Ji</strong><sup>#</sup>, Changzhi Sun<sup>#</sup>, Man Lan<sup>#</sup>, Yuanbin Wu<sup>#</sup></em>
-            <span class="resources"><a href="https://proceedings.neurips.cc/paper_files/paper/2025/file/1cb070f2eba3583a750c0c44ec988da2-Paper-Conference.pdf">PDF</a> <a href="https://github.com/sornkL/ProDVa">Code</a> <a aria-haspopup="dialog" class="cite" href="https://proceedings.neurips.cc/paper_files/paper/28388-/bibtex">BibTeX</a></span>
-          </p>
-          <template class="reference">@inproceedings{NEURIPS2025_1cb070f2,
+      <div id="papers" class="scroll-list" role="group" aria-labelledby="pub-title">
+        <article class="paper" id="paper-mlafication" aria-labelledby="paper-mlafication-title">
+          <a class="venue" href="https://arxiv.org/abs/2610.17202" aria-label="AAAI 2027 accepted paper on arXiv"><span>AAAI27</span></a>
+          <div>
+            <h3 id="paper-mlafication-title"><a href="https://arxiv.org/abs/2610.17202">MLAfication: Efficiently Enabling High-Fidelity MLA for Modern LLMs</a></h3>
+            <p><em>Zile Wang<sup>*</sup>, Zhide Xie<sup>*</sup>, <strong>Tao Ji</strong><sup>#</sup></em>
+              <span class="resources"><a href="https://arxiv.org/pdf/2610.17202">PDF</a> <a href="https://github.com/JT-Ushio/MLAfication">Code</a> <a aria-haspopup="dialog" class="cite" href="https://arxiv.org/bibtex/2610.17202">BibTeX</a></span>
+            </p>
+            <template class="reference">@misc{wang2026mlafication,
+  title = {{MLAfication}: Efficiently Enabling High-Fidelity {MLA} for Modern {LLMs}},
+  author = {Wang, Zile and Xie, Zhide and Ji, Tao},
+  year = {2026},
+  eprint = {2610.17202},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.LG},
+  url = {https://arxiv.org/abs/2610.17202}
+}</template>
+          </div>
+        </article>
+
+        <article class="paper" id="paper-1" aria-labelledby="paper-1-title">
+          <a class="venue" href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/1cb070f2eba3583a750c0c44ec988da2-Abstract-Conference.html" aria-label="NeurIPS 2025 Spotlight proceedings"><span>NeurIPS25</span> <span>Spotlight</span></a>
+          <div>
+            <h3 id="paper-1-title"><a href="https://arxiv.org/abs/2505.18966">Protein Design with Dynamic Protein Vocabulary</a></h3>
+            <p><em>Nuowei Liu<sup>*</sup>, Jiahao Kuang<sup>*</sup>, Yanting Liu, <strong>Tao Ji</strong><sup>#</sup>, Changzhi Sun<sup>#</sup>, Man Lan<sup>#</sup>, Yuanbin Wu<sup>#</sup></em>
+              <span class="resources"><a href="https://proceedings.neurips.cc/paper_files/paper/2025/file/1cb070f2eba3583a750c0c44ec988da2-Paper-Conference.pdf">PDF</a> <a href="https://github.com/sornkL/ProDVa">Code</a> <a aria-haspopup="dialog" class="cite" href="https://proceedings.neurips.cc/paper_files/paper/28388-/bibtex">BibTeX</a></span>
+            </p>
+            <template class="reference">@inproceedings{NEURIPS2025_1cb070f2,
  author = {Liu, Nuowei and Kuang, Jiahao and Liu, Yanting and Ji, Tao and Sun, Changzhi and Lan, Man and Wu, Yuanbin},
  booktitle = {Advances in Neural Information Processing Systems},
  doi = {10.52202/085713-0672},
@@ -142,17 +165,17 @@
  volume = {38, Main Conference},
  year = {2025}
 }</template>
-        </div>
-      </article>
+          </div>
+        </article>
 
-      <article class="paper" id="paper-2" aria-labelledby="paper-2-title">
-        <a class="venue" href="https://aclanthology.org/2025.acl-long.1597/" aria-label="ACL 2025 Main proceedings"><span>ACL25</span> <span>Main</span></a>
-        <div>
-          <h3 id="paper-2-title"><a href="https://arxiv.org/abs/2502.14837">Towards Economical Inference: Enabling DeepSeek's Multi-Head Latent Attention in Any Transformer-based LLMs</a></h3>
-          <p><em><strong>Tao Ji</strong>, Bin Guo, Yuanbin Wu, Qipeng Guo, Lixing Shen, Zhan Chen, Xipeng Qiu, Qi Zhang, Tao Gui<sup>#</sup></em>
-            <span class="resources"><a href="https://aclanthology.org/2025.acl-long.1597.pdf">PDF</a> <a href="https://github.com/JT-Ushio/MLAfication">Code</a> <a aria-haspopup="dialog" class="cite" href="https://aclanthology.org/2025.acl-long.1597.bib">BibTeX</a></span>
-          </p>
-          <template class="reference">@inproceedings{ji-etal-2025-towards,
+        <article class="paper" id="paper-2" aria-labelledby="paper-2-title">
+          <a class="venue" href="https://aclanthology.org/2025.acl-long.1597/" aria-label="ACL 2025 Main proceedings"><span>ACL25</span> <span>Main</span></a>
+          <div>
+            <h3 id="paper-2-title"><a href="https://arxiv.org/abs/2502.14837">Towards Economical Inference: Enabling DeepSeek's Multi-Head Latent Attention in Any Transformer-based LLMs</a></h3>
+            <p><em><strong>Tao Ji</strong>, Bin Guo, Yuanbin Wu, Qipeng Guo, Lixing Shen, Zhan Chen, Xipeng Qiu, Qi Zhang, Tao Gui<sup>#</sup></em>
+              <span class="resources"><a href="https://aclanthology.org/2025.acl-long.1597.pdf">PDF</a> <a href="https://github.com/JT-Ushio/MLAfication">Code</a> <a aria-haspopup="dialog" class="cite" href="https://aclanthology.org/2025.acl-long.1597.bib">BibTeX</a></span>
+            </p>
+            <template class="reference">@inproceedings{ji-etal-2025-towards,
     title = "Towards Economical Inference: Enabling {D}eep{S}eek{'}s Multi-Head Latent Attention in Any Transformer-based {LLM}s",
     author = "Ji, Tao  and
       Guo, Bin  and
@@ -177,17 +200,17 @@
     pages = "33313--33328",
     ISBN = "979-8-89176-251-0"
 }</template>
-        </div>
-      </article>
+          </div>
+        </article>
 
-      <article class="paper" id="paper-3" aria-labelledby="paper-3-title">
-        <a class="venue" href="https://aclanthology.org/2025.acl-long.1102/" aria-label="ACL 2025 Oral proceedings"><span>ACL25</span> <span>Oral</span></a>
-        <div>
-          <h3 id="paper-3-title"><a href="https://arxiv.org/abs/2503.04167">The Role of Visual Modality in Multimodal Mathematical Reasoning: Challenges and Insights</a></h3>
-          <p><em>Yufang Liu<sup>*</sup>, Yao Du<sup>*</sup>, <strong>Tao Ji</strong><sup>#</sup>, Jianing Wang, Yang Liu, Yuanbin Wu<sup>#</sup>, Aimin Zhou<sup>#</sup>, Mengdi Zhang, Xunliang Cai</em>
-            <span class="resources"><a href="https://aclanthology.org/2025.acl-long.1102.pdf">PDF</a> <a href="https://github.com/Yufang-Liu/visual_modality_role">Code</a> <a aria-haspopup="dialog" class="cite" href="https://aclanthology.org/2025.acl-long.1102.bib">BibTeX</a></span>
-          </p>
-          <template class="reference">@inproceedings{liu-etal-2025-role,
+        <article class="paper" id="paper-3" aria-labelledby="paper-3-title">
+          <a class="venue" href="https://aclanthology.org/2025.acl-long.1102/" aria-label="ACL 2025 Oral proceedings"><span>ACL25</span> <span>Oral</span></a>
+          <div>
+            <h3 id="paper-3-title"><a href="https://arxiv.org/abs/2503.04167">The Role of Visual Modality in Multimodal Mathematical Reasoning: Challenges and Insights</a></h3>
+            <p><em>Yufang Liu<sup>*</sup>, Yao Du<sup>*</sup>, <strong>Tao Ji</strong><sup>#</sup>, Jianing Wang, Yang Liu, Yuanbin Wu<sup>#</sup>, Aimin Zhou<sup>#</sup>, Mengdi Zhang, Xunliang Cai</em>
+              <span class="resources"><a href="https://aclanthology.org/2025.acl-long.1102.pdf">PDF</a> <a href="https://github.com/Yufang-Liu/visual_modality_role">Code</a> <a aria-haspopup="dialog" class="cite" href="https://aclanthology.org/2025.acl-long.1102.bib">BibTeX</a></span>
+            </p>
+            <template class="reference">@inproceedings{liu-etal-2025-role,
     title = "The Role of Visual Modality in Multimodal Mathematical Reasoning: Challenges and Insights",
     author = "Liu, Yufang  and
       Du, Yao  and
@@ -212,17 +235,17 @@
     pages = "22596--22611",
     ISBN = "979-8-89176-251-0"
 }</template>
-        </div>
-      </article>
+          </div>
+        </article>
 
-      <article class="paper" id="paper-4" aria-labelledby="paper-4-title">
-        <a class="venue" href="https://aclanthology.org/2024.emnlp-main.1016/" aria-label="EMNLP 2024 Oral proceedings"><span>EMNLP24</span> <span>Oral</span></a>
-        <div>
-          <h3 id="paper-4-title"><a href="https://aclanthology.org/2024.emnlp-main.1016.pdf">Investigating and Mitigating Object Hallucinations in Pretrained Vision-Language (CLIP) Models</a></h3>
-          <p><em>Yufang Liu<sup>*</sup>, <strong>Tao Ji</strong><sup>*</sup>, Changzhi Sun, Yuanbin Wu, Aimin Zhou</em>
-            <span class="resources"><a href="https://aclanthology.org/2024.emnlp-main.1016.pdf">PDF</a> <a href="https://github.com/Yufang-Liu/clip_hallucination">Code</a> <a aria-haspopup="dialog" class="cite" href="https://aclanthology.org/2024.emnlp-main.1016.bib">BibTeX</a></span>
-          </p>
-          <template class="reference">@inproceedings{liu-etal-2024-investigating,
+        <article class="paper" id="paper-4" aria-labelledby="paper-4-title">
+          <a class="venue" href="https://aclanthology.org/2024.emnlp-main.1016/" aria-label="EMNLP 2024 Oral proceedings"><span>EMNLP24</span> <span>Oral</span></a>
+          <div>
+            <h3 id="paper-4-title"><a href="https://aclanthology.org/2024.emnlp-main.1016.pdf">Investigating and Mitigating Object Hallucinations in Pretrained Vision-Language (CLIP) Models</a></h3>
+            <p><em>Yufang Liu<sup>*</sup>, <strong>Tao Ji</strong><sup>*</sup>, Changzhi Sun, Yuanbin Wu, Aimin Zhou</em>
+              <span class="resources"><a href="https://aclanthology.org/2024.emnlp-main.1016.pdf">PDF</a> <a href="https://github.com/Yufang-Liu/clip_hallucination">Code</a> <a aria-haspopup="dialog" class="cite" href="https://aclanthology.org/2024.emnlp-main.1016.bib">BibTeX</a></span>
+            </p>
+            <template class="reference">@inproceedings{liu-etal-2024-investigating,
     title = "Investigating and Mitigating Object Hallucinations in Pretrained Vision-Language ({CLIP}) Models",
     author = "Liu, Yufang  and
       Ji, Tao  and
@@ -241,17 +264,17 @@
     doi = "10.18653/v1/2024.emnlp-main.1016",
     pages = "18288--18301"
 }</template>
-        </div>
-      </article>
+          </div>
+        </article>
 
-      <article class="paper" id="paper-5" aria-labelledby="paper-5-title">
-        <a class="venue" href="https://aclanthology.org/2024.findings-emnlp.417/" aria-label="EMNLP 2024 Findings proceedings"><span>EMNLP24</span> <span>Findings</span></a>
-        <div>
-          <h3 id="paper-5-title"><a href="https://aclanthology.org/2024.findings-emnlp.417.pdf">LongHeads: Multi-Head Attention is Secretly a Long Context Processor</a></h3>
-          <p><em>Yi Lu<sup>*</sup>, Xin Zhou<sup>*</sup>, Wei He, Jun Zhao, <strong>Tao Ji</strong><sup>#</sup>, Tao Gui<sup>#</sup>, Qi Zhang<sup>#</sup>, Xuanjing Huang</em>
-            <span class="resources"><a href="https://aclanthology.org/2024.findings-emnlp.417.pdf">PDF</a> <a href="https://github.com/LuLuLuyi/LongHeads">Code</a> <a aria-haspopup="dialog" class="cite" href="https://aclanthology.org/2024.findings-emnlp.417.bib">BibTeX</a></span>
-          </p>
-          <template class="reference">@inproceedings{lu-etal-2024-longheads,
+        <article class="paper" id="paper-5" aria-labelledby="paper-5-title">
+          <a class="venue" href="https://aclanthology.org/2024.findings-emnlp.417/" aria-label="EMNLP 2024 Findings proceedings"><span>EMNLP24</span> <span>Findings</span></a>
+          <div>
+            <h3 id="paper-5-title"><a href="https://aclanthology.org/2024.findings-emnlp.417.pdf">LongHeads: Multi-Head Attention is Secretly a Long Context Processor</a></h3>
+            <p><em>Yi Lu<sup>*</sup>, Xin Zhou<sup>*</sup>, Wei He, Jun Zhao, <strong>Tao Ji</strong><sup>#</sup>, Tao Gui<sup>#</sup>, Qi Zhang<sup>#</sup>, Xuanjing Huang</em>
+              <span class="resources"><a href="https://aclanthology.org/2024.findings-emnlp.417.pdf">PDF</a> <a href="https://github.com/LuLuLuyi/LongHeads">Code</a> <a aria-haspopup="dialog" class="cite" href="https://aclanthology.org/2024.findings-emnlp.417.bib">BibTeX</a></span>
+            </p>
+            <template class="reference">@inproceedings{lu-etal-2024-longheads,
     title = "{L}ong{H}eads: Multi-Head Attention is Secretly a Long Context Processor",
     author = "Lu, Yi  and
       Zhou, Xin  and
@@ -273,17 +296,17 @@
     doi = "10.18653/v1/2024.findings-emnlp.417",
     pages = "7136--7148"
 }</template>
-        </div>
-      </article>
+          </div>
+        </article>
 
-      <article class="paper" id="paper-6" aria-labelledby="paper-6-title">
-        <a class="venue" href="https://aclanthology.org/2024.findings-acl.834/" aria-label="ACL 2024 Findings proceedings"><span>ACL24</span> <span>Findings</span></a>
-        <div>
-          <h3 id="paper-6-title"><a href="https://aclanthology.org/2024.findings-acl.834.pdf">Length Generalization of Causal Transformers without Position Encoding</a></h3>
-          <p><em>Jie Wang<sup>*</sup>, <strong>Tao Ji</strong><sup>*</sup>, Yuanbin Wu<sup>#</sup>, Hang Yan, Tao Gui, Qi Zhang, Xuanjing Huang, Xiaoling Wang<sup>#</sup></em>
-            <span class="resources"><a href="https://aclanthology.org/2024.findings-acl.834.pdf">PDF</a> <a href="https://github.com/AntNLP/nope_head_scale">Code</a> <a aria-haspopup="dialog" class="cite" href="https://aclanthology.org/2024.findings-acl.834.bib">BibTeX</a></span>
-          </p>
-          <template class="reference">@inproceedings{wang-etal-2024-length,
+        <article class="paper" id="paper-6" aria-labelledby="paper-6-title">
+          <a class="venue" href="https://aclanthology.org/2024.findings-acl.834/" aria-label="ACL 2024 Findings proceedings"><span>ACL24</span> <span>Findings</span></a>
+          <div>
+            <h3 id="paper-6-title"><a href="https://aclanthology.org/2024.findings-acl.834.pdf">Length Generalization of Causal Transformers without Position Encoding</a></h3>
+            <p><em>Jie Wang<sup>*</sup>, <strong>Tao Ji</strong><sup>*</sup>, Yuanbin Wu<sup>#</sup>, Hang Yan, Tao Gui, Qi Zhang, Xuanjing Huang, Xiaoling Wang<sup>#</sup></em>
+              <span class="resources"><a href="https://aclanthology.org/2024.findings-acl.834.pdf">PDF</a> <a href="https://github.com/AntNLP/nope_head_scale">Code</a> <a aria-haspopup="dialog" class="cite" href="https://aclanthology.org/2024.findings-acl.834.bib">BibTeX</a></span>
+            </p>
+            <template class="reference">@inproceedings{wang-etal-2024-length,
     title = "Length Generalization of Causal Transformers without Position Encoding",
     author = "Wang, Jie  and
       Ji, Tao  and
@@ -305,17 +328,17 @@
     doi = "10.18653/v1/2024.findings-acl.834",
     pages = "14024--14040"
 }</template>
-        </div>
-      </article>
+          </div>
+        </article>
 
-      <article class="paper" id="paper-7" aria-labelledby="paper-7-title">
-        <a class="venue" href="https://aclanthology.org/P19-1237/" aria-label="ACL 2019 proceedings"><span>ACL19</span></a>
-        <div>
-          <h3 id="paper-7-title"><a href="https://aclanthology.org/P19-1237/">Graph-based Dependency Parsing with Graph Neural Networks</a></h3>
-          <p><em><strong>Tao Ji</strong>, Yuanbin Wu, Man Lan</em>
-            <span class="resources"><a href="https://aclanthology.org/P19-1237.pdf">PDF</a> <a href="https://github.com/AntNLP/gnn-dep-parsing">Code</a> <a aria-haspopup="dialog" class="cite" href="https://aclanthology.org/P19-1237.bib">BibTeX</a></span>
-          </p>
-          <template class="reference">@inproceedings{ji-etal-2019-graph,
+        <article class="paper" id="paper-7" aria-labelledby="paper-7-title">
+          <a class="venue" href="https://aclanthology.org/P19-1237/" aria-label="ACL 2019 proceedings"><span>ACL19</span></a>
+          <div>
+            <h3 id="paper-7-title"><a href="https://aclanthology.org/P19-1237/">Graph-based Dependency Parsing with Graph Neural Networks</a></h3>
+            <p><em><strong>Tao Ji</strong>, Yuanbin Wu, Man Lan</em>
+              <span class="resources"><a href="https://aclanthology.org/P19-1237.pdf">PDF</a> <a href="https://github.com/AntNLP/gnn-dep-parsing">Code</a> <a aria-haspopup="dialog" class="cite" href="https://aclanthology.org/P19-1237.bib">BibTeX</a></span>
+            </p>
+            <template class="reference">@inproceedings{ji-etal-2019-graph,
     title = "Graph-based Dependency Parsing with Graph Neural Networks",
     author = "Ji, Tao  and
       Wu, Yuanbin  and
@@ -332,8 +355,9 @@
     doi = "10.18653/v1/P19-1237",
     pages = "2475--2485"
 }</template>
-        </div>
-      </article>
+          </div>
+        </article>
+      </div>
     </section>
 
     <section id="awards" aria-labelledby="awards-title">

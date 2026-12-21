@@ -56,7 +56,7 @@ svg:not([stroke]) { stroke: currentColor; }
 .skip:focus { top: .5rem; }
 
 /* Section navigation */
-.masthead,nav,.news-heading,dialog form,.cite-actions {
+.masthead,nav,.list-heading,dialog form,.cite-actions {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -131,22 +131,21 @@ figure { grid-area: photo; align-self: start; }
   .profiles { width: max-content; gap: .5rem; position: relative; left: 50%; transform: translateX(-50%); }
 }
 
-/* Dates and venue labels share a column. The first three news items set the viewport. */
-#show-news { font-size: .875rem; padding-block: .3rem; color: var(--muted); }
-#show-news:hover { color: var(--blue); text-decoration: underline; }
-#updates {
-  position: relative;
-  margin-top: .25rem;
-  padding: 0 .8rem 0 0;
-  list-style: none;
+/* News and publications share a scrollable list of complete entries. */
+.list-heading { gap: .75rem; }
+.list-toggle { font-size: .875rem; padding-block: .3rem; color: var(--muted); white-space: nowrap; }
+.list-toggle:hover { color: var(--blue); text-decoration: underline; }
+.list-toggle[aria-expanded="true"] { color: var(--blue); }
+.scroll-list {
+  padding-right: .8rem;
   overflow-y: auto;
-  max-height: var(--news-height, 10rem);
+  max-height: var(--list-height, none);
 }
-#show-news[aria-expanded="true"] { color: var(--blue); }
-#updates.expanded { max-height: none; }
-#updates::-webkit-scrollbar { width: 5px; }
-#updates::-webkit-scrollbar-track { background: var(--code); border-radius: 4px; }
-#updates::-webkit-scrollbar-thumb { background: var(--faint); border-radius: 4px; }
+.scroll-list.expanded { max-height: none; }
+.scroll-list::-webkit-scrollbar { width: 5px; }
+.scroll-list::-webkit-scrollbar-track { background: var(--code); border-radius: 4px; }
+.scroll-list::-webkit-scrollbar-thumb { background: var(--faint); border-radius: 4px; }
+#updates { padding-left: 0; margin-top: .25rem; list-style: none; }
 #updates li,.paper {
   display: grid;
   align-items: start;
@@ -284,7 +283,6 @@ dialog pre { white-space: pre-wrap; overflow-wrap: anywhere; overflow-y: auto; m
   .venue span { display: inline-block; margin-bottom: .4rem; }
   .resources { margin-top: .34rem; gap: 1.1rem; }
   .resources a { padding: .25rem 0; }
-  #updates { max-height: var(--news-height, 18rem); }
   .key { padding-left: .75rem; }
 }
 @media (max-width: 24rem) {
@@ -292,14 +290,15 @@ dialog pre { white-space: pre-wrap; overflow-wrap: anywhere; overflow-y: auto; m
   .masthead { font-size: .875rem; }
   nav { gap: .68rem; }
   h1 { font-size: 1.7rem; }
+  #pub-title { font-size: 1.25rem; }
   .profile { column-gap: .6rem; }
   .profiles { margin: 0; }
 }
 @media print {
   :root,:root[data-theme="dark"] { --ink: #111; --paper: #fff; --muted: #333; --red: #444; --blue: #222; --orange: #222; }
   body { width: auto; font-size: 11pt; }
-  .masthead,#show-news,.skip,dialog { display: none; }
-  #updates { max-height: none; overflow: visible; }
+  .masthead,.list-toggle,.skip,dialog { display: none; }
+  .scroll-list { max-height: none; overflow: visible; padding-right: 0; }
   .paper,li,figure { break-inside: avoid; }
   h2 { break-after: avoid; }
 }
