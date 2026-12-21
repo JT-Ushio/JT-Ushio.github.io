@@ -18,36 +18,37 @@ appearance.addEventListener('click', () => {
   try { localStorage.setItem('tao-theme', root.dataset.theme); } catch {}
 });
 
-// Keep three complete items in view as text wraps on different screens.
-const updates = document.getElementById('updates');
-const showNews = document.getElementById('show-news');
-const latest = Array.from(updates.children).slice(0, 3);
-function sizeNews() {
-  const height = latest.reduce((sum, item) => sum + item.getBoundingClientRect().height, 0);
-  updates.style.setProperty('--news-height', Math.ceil(height) + 'px');
-}
-if (updates.children.length > latest.length) {
-  const showAll = 'Show all (' + updates.children.length + ')';
-  showNews.textContent = showAll;
-  showNews.hidden = false;
-  sizeNews();
-  if (typeof ResizeObserver !== 'undefined') {
-    const newsObserver = new ResizeObserver(sizeNews);
-    latest.forEach(item => newsObserver.observe(item));
-  } else {
-    window.addEventListener('resize', sizeNews);
+// Measure through the last visible entry, including gaps and wrapped lines.
+for (const toggle of document.querySelectorAll('.list-toggle')) {
+  const list = document.getElementById(toggle.getAttribute('aria-controls'));
+  const count = Number(toggle.dataset.visible);
+  if (list.children.length <= count) continue;
+
+  const visible = Array.from(list.children).slice(0, count);
+  function sizeList() {
+    const top = visible[0].getBoundingClientRect().top;
+    const bottom = visible[count - 1].getBoundingClientRect().bottom;
+    list.style.setProperty('--list-height', Math.ceil(bottom - top) + 'px');
   }
-  showNews.addEventListener('click', () => {
-    const expand = showNews.getAttribute('aria-expanded') === 'false';
-    showNews.setAttribute('aria-expanded', String(expand));
-    showNews.textContent = expand ? 'Show less' : showAll;
-    updates.classList.toggle('expanded', expand);
-    updates.tabIndex = expand ? -1 : 0;
-    updates.scrollTop = 0;
+  sizeList();
+  if (typeof ResizeObserver !== 'undefined') {
+    const observer = new ResizeObserver(sizeList);
+    visible.forEach(item => observer.observe(item));
+  } else {
+    window.addEventListener('resize', sizeList);
+  }
+
+  const showAll = 'Show all (' + list.children.length + ')';
+  toggle.textContent = showAll;
+  toggle.hidden = false;
+  list.tabIndex = 0;
+  toggle.addEventListener('click', () => {
+    const expand = list.classList.toggle('expanded');
+    toggle.setAttribute('aria-expanded', String(expand));
+    toggle.textContent = expand ? 'Show less' : showAll;
+    list.tabIndex = expand ? -1 : 0;
+    list.scrollTop = 0;
   });
-} else {
-  updates.classList.add('expanded');
-  updates.removeAttribute('tabindex');
 }
 
 const papers = document.querySelectorAll('.paper');
