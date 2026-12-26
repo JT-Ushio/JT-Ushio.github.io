@@ -13,7 +13,7 @@
   <meta property="og:image" content="https://www.taoji.me/assets/tao-ji.webp">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="stylesheet" href="assets/home.css">
-  <script src="assets/home.js" defer></script>
+  <script src="assets/home.js?v=4" defer></script>
   <script src="assets/usage.js" defer></script>
 </head>
 <body id="about">
@@ -57,7 +57,7 @@
             <span aria-hidden="true">|</span>
             <a href="https://github.com/JT-Ushio"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.8-.25.8-.56v-2.16c-3.24.7-3.93-1.37-3.93-1.37-.52-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.78 2.72 1.26 3.39.96.1-.75.41-1.26.74-1.55-2.59-.29-5.31-1.29-5.31-5.74 0-1.27.45-2.31 1.19-3.13-.12-.29-.51-1.48.11-3.09 0 0 .98-.31 3.2 1.19a11.12 11.12 0 0 1 5.82 0c2.22-1.5 3.19-1.19 3.19-1.19.64 1.61.24 2.8.12 3.09.74.82 1.19 1.86 1.19 3.13 0 4.46-2.73 5.44-5.32 5.73.42.37.79 1.07.79 2.16v3.2c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>GitHub</a>
             <span aria-hidden="true">|</span>
-            <a href="mailto:taoji@fudan.edu.cn">
+            <a class="email-link" href="#contact">
               <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Email</a>
           </div>
           <a id="codex" href="https://github.com/JT-Ushio/JT-Ushio#codex-usage">
@@ -74,7 +74,7 @@
         <p>I’m currently an Assistant Professor and Ph.D. advisor at <a href="https://nlp.fudan.edu.cn/">FudanNLP Lab</a> and the <a href="https://dfll.fudan.edu.cn/english/list.htm">English Dept.</a>, College of Foreign Languages and Literatures, Fudan University. I was previously a postdoc at FudanNLP Lab, advised by Profs. <a href="https://xuanjing-huang.github.io/">Xuanjing Huang</a>, <a href="http://qizhang.info/">Qi Zhang</a>, and <a href="https://xpqiu.github.io/en.html">Xipeng Qiu</a>. I received my B.S. (2017) and Ph.D. (2023) in Computer Science from East China Normal University, advised by Profs. <a href="https://ybwu.org/">Yuanbin Wu</a> and <a href="https://www.xiaolingwang.cn/">Xiaoling Wang</a>.</p>
         <h2 id="research">Research</h2>
         <p>My research bridges Linguistics and Computer Science, focusing on the architectural design and development of Large Language Models (LLMs). I am particularly interested in ➊ Efficient infrastructure via algorithm-hardware co-design, ➋ Language-centric multimodal in-context learning, and ➌ Native long-context modeling in LLMs.</p>
-        <p class="openings"><strong>Openings</strong>: I am looking for motivated students and interns who are excited to build <em>linguistics-inspired</em> and/or <em>compute-efficient</em> LLMs. <strong><a href="https://fudan-nlp.feishu.cn/share/base/form/shrcn29UYq1MCpTH0GBZh3AWPPg">Apply here</a></strong> or reach out directly!</p>
+        <p class="openings"><strong>Openings</strong> — I am looking for motivated <strong>postdoctoral researchers</strong>, students, and interns who are excited to build <em>linguistics-inspired</em> and/or <em>compute-efficient</em> LLMs. To apply or ask questions, please email me at <strong><a class="email-link" href="#contact">taoji[at]fudan.edu.cn</a></strong>.</p>
       </div>
     </section>
 
@@ -384,7 +384,7 @@
 
     <section id="contact" aria-labelledby="contact-title">
       <h2 id="contact-title">Contact</h2>
-      <p>📧 <em><a href="mailto:taoji@fudan.edu.cn">taoji[at]fudan.edu.cn</a></em></p>
+      <p>📧 <em><a class="email-link" id="contact-email">taoji[at]fudan.edu.cn</a></em></p>
       <p>📍 Offices</p>
       <ul class="offices">
         <li><address>639 Foreign Languages and Literatures Building<br>Handan Campus<br>220 Handan Road, Shanghai 200433, China</address></li>
