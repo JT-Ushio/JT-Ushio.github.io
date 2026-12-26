@@ -1,5 +1,17 @@
 'use strict';
 
+// Keep the visible [at] notation and build the mail link only on activation.
+const contactEmail = document.getElementById('contact-email');
+if (contactEmail) {
+  contactEmail.href = '#contact';
+  for (const link of document.querySelectorAll('.email-link')) {
+    link.addEventListener('click', event => {
+      event.preventDefault();
+      window.location.href = 'mailto:' + contactEmail.textContent.replace('[at]', '@');
+    });
+  }
+}
+
 // Keep the profile, publication list and citation links usable without JavaScript.
 const root = document.documentElement;
 const appearance = document.querySelector('.appearance');
